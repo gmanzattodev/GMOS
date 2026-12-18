@@ -1,0 +1,110 @@
+.login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  background: url("../images/Login/fundo.png") center center no-repeat;
+  background-size: cover;
+}
+
+.login .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  border: 2px solid #0000007c;
+  width: 20rem;
+  height: 25rem;
+  background-color: rgba(0, 0, 0, 0.258);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.login .card:active {
+  cursor: grabbing;
+}
+.login .card.ativo {
+  backdrop-filter: blur(8px);
+}
+.login .card img {
+  width: 150px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  box-shadow: 0 0 20px #ffffff39;
+  animation:
+    forma 5s ease-in-out infinite,
+    flutuar 4s ease-in-out infinite;
+  margin-bottom: 20px;
+
+}
+
+@keyframes forma {
+  0%,
+  100% {
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+  }
+  20% {
+    border-radius: 55% 45% 48% 52% / 58% 46% 54% 42%;
+  }
+  40% {
+    border-radius: 45% 55% 58% 42% / 48% 55% 45% 52%;
+  }
+  60% {
+    border-radius: 58% 42% 45% 55% / 42% 58% 42% 58%;
+  }
+  80% {
+    border-radius: 48% 52% 55% 45% / 55% 42% 58% 45%;
+  }
+}
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+.login .card .input-box{
+    display: flex;
+    align-items: center;
+    height: 40px;
+    border: 1px solid #000;
+    background-color: #0000008b;
+    border-radius: 10px;
+    z-index: 100;
+}
+.login .card .input-box i{
+    color: #fff;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+}
+.login .card .input-box input{
+    height: 100%;
+    border: none;
+    background-color: transparent;
+    outline: none;
+    color: #ffff;
+}
+.login .card .button{
+    padding: 10px 40px;
+    margin-top: 20px;
+    color: transparent;
+    background-color: transparent;
+    border: 2px solid transparent;
+    transition: 0.3s;
+    cursor: pointer;
+
+}
+.login .card .button.ativo{
+    color: #000;
+    background-color: #fff;
+    border: 2px solid #fff;
+}
+.login .card .button:hover{
+    background-color: transparent;
+    color: #fff;
+}
