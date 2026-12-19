@@ -10,13 +10,14 @@ function App() {
   function MostrarLogin() {
     if (inputLogin === "GiovaniDev") {
       setLogado(true);
+
     } else {
       setLogado(false);
     }
   }
 
 
-  return <>{logado ? <Desktop /> : <Login setInputLogin={setInputLogin} inputLogin={inputLogin} MostrarLogin ={MostrarLogin}/>}</>;
+  return <>{logado ? <Desktop /> : <Login setInputLogin={setInputLogin} inputLogin={inputLogin} MostrarLogin ={MostrarLogin} />}</>;
 }
 
 export default App;

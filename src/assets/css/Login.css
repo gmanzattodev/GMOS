@@ -1,14 +1,40 @@
 .login {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
-  background: url("../images/Login/fundo.png") center center no-repeat;
-  background-size: cover;
+  background: #020610;
+}
+.fundo {
+  position: absolute;
+  inset: -5%;
+  background: url("../images/Login/fundo.png") center / cover no-repeat;
+  pointer-events: none;
+  transition: transform 0.3s ease-out;
+}
+.login h2 {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  width: 0;
+  overflow: hidden;
+  animation: aparecer 0.5s 1s steps(4) forwards;
+}
+@keyframes aparecer {
+  to {
+    width: 6.5ch;
+  }
 }
 
 .login .card {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -20,14 +46,14 @@
   background-color: rgba(0, 0, 0, 0.258);
   cursor: grab;
   touch-action: none;
+  backdrop-filter: blur(3px);
+  box-shadow: 2px 2px 10px #ffffff50;
   user-select: none;
 }
 .login .card:active {
   cursor: grabbing;
 }
-.login .card.ativo {
-  backdrop-filter: blur(8px);
-}
+
 .login .card img {
   width: 150px;
   border-radius: 50%;
@@ -36,8 +62,7 @@
   animation:
     forma 5s ease-in-out infinite,
     flutuar 4s ease-in-out infinite;
-  margin-bottom: 20px;
-
+  margin-bottom: 5px;
 }
 
 @keyframes forma {
@@ -67,44 +92,63 @@
     transform: translateY(-10px) rotate(8deg);
   }
 }
-.login .card .input-box{
-    display: flex;
-    align-items: center;
-    height: 40px;
-    border: 1px solid #000;
-    background-color: #0000008b;
-    border-radius: 10px;
-    z-index: 100;
+.login .card h4{
+  color: #ffffffdd;
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 2px;
 }
-.login .card .input-box i{
-    color: #fff;
-    font-size: 18px;
-    margin: 10px;
-    cursor: pointer;
+.login .card p{
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  margin-bottom: 20px;
+  margin-top: 5px;
+  color: #d2d2d2;
+  letter-spacing: 1px;
 }
-.login .card .input-box input{
-    height: 100%;
-    border: none;
-    background-color: transparent;
-    outline: none;
-    color: #ffff;
+.login .card .input-box {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border: 1px solid #000;
+  background-color: #0000008b;
+  border-radius: 10px;
+  z-index: 100;
 }
-.login .card .button{
-    padding: 10px 40px;
-    margin-top: 20px;
-    color: transparent;
-    background-color: transparent;
-    border: 2px solid transparent;
-    transition: 0.3s;
-    cursor: pointer;
-
+.login .card .input-box i {
+  color: #fff;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
 }
-.login .card .button.ativo{
-    color: #000;
-    background-color: #fff;
-    border: 2px solid #fff;
+.login .card .input-box input {
+  height: 100%;
+  border: none;
+  background-color: transparent;
+  outline: none;
+  color: #ffff;
 }
-.login .card .button:hover{
-    background-color: transparent;
-    color: #fff;
+.login .card a{
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(183, 183, 183);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.login .card .button {
+  padding: 10px 40px;
+  margin-top: 20px;
+  color: transparent;
+  background-color: transparent;
+  border: 2px solid transparent;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.login .card .button.ativo {
+  color: #000;
+  background-color: #fff;
+  border: 2px solid #fff;
+}
+.login .card .button:hover {
+  background-color: transparent;
+  color: #fff;
 }
