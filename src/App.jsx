@@ -6,18 +6,23 @@ import Desktop from "./page/Desktop";
 function App() {
   const [logado, setLogado] = useState(false);
   const [inputLogin, setInputLogin] = useState("");
+  const [codigo, setCodigo] = useState(false)
+  const [verificando, setVerificando] = useState(false)
 
   function MostrarLogin() {
     if (inputLogin === "GiovaniDev") {
-      setLogado(true);
+      setVerificando(true)
 
+      setInterval(() => {
+        setCodigo(true)
+      }, 2000);
     } else {
       setLogado(false);
     }
   }
 
 
-  return <>{logado ? <Desktop /> : <Login setInputLogin={setInputLogin} inputLogin={inputLogin} MostrarLogin ={MostrarLogin} />}</>;
+  return <>{logado ? <Desktop /> : <Login setInputLogin={setInputLogin} inputLogin={inputLogin} MostrarLogin ={MostrarLogin} verificando={verificando} codigo={codigo} />}</>;
 }
 
 export default App;

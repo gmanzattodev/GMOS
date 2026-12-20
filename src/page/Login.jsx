@@ -7,7 +7,7 @@ import { useRelogio } from "../hooks/useRelogio";
 import { useMagnetic } from "../hooks/useMagnetic";
 import gsap from "gsap";
 
-export default function Login({ setInputLogin, inputLogin, MostrarLogin }) {
+export default function Login({ setInputLogin, inputLogin, MostrarLogin, verificando, codigo }) {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const arraste = useArraste();
   const parallax = useParallax();
@@ -53,7 +53,6 @@ export default function Login({ setInputLogin, inputLogin, MostrarLogin }) {
           <img src={Perfil} alt="" />
           <h4>Giovani</h4>
           <p>Creative Front end</p>
-          {inputLogin === "GiovaniDev" && <span>Senha incorreta</span>}
           <div className="input-box">
             <i className="ri-lock-line"></i>
             <input
@@ -75,9 +74,14 @@ export default function Login({ setInputLogin, inputLogin, MostrarLogin }) {
             onPointerLeave={magnetic.resetMagnetic}
             onPointerMove={magnetic.moverMagnetic}
           >
-            {inputLogin ? "Entrar" : "Entrar"}
+            {verificando ? "Verificando..." : "Entrar"}
           </button>
         </div>
+        {codigo && (
+          <section className="verificarCodigo">
+
+          </section>
+        )}
       </section>
     </>
   );
