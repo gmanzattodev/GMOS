@@ -22,7 +22,7 @@ function App() {
   }
 
 
-  return <>{logado ? <Desktop /> : <Login setInputLogin={setInputLogin} inputLogin={inputLogin} MostrarLogin ={MostrarLogin} verificando={verificando} codigo={codigo} />}</>;
+  return <>{logado ? <Desktop /> : <Login setInputLogin={setInputLogin} inputLogin={inputLogin} MostrarLogin={MostrarLogin} verificando={verificando} codigo={codigo} setLogado={setLogado} />}</>;
 }
 
 export default App;

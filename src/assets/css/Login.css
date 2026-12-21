@@ -26,7 +26,7 @@
   overflow: hidden;
   animation: aparecer 0.5s 1s steps(4) forwards;
 }
-.login h1{
+.login h1 {
   font-family: Arial, Helvetica, sans-serif;
   color: #fff;
   position: absolute;
@@ -51,7 +51,7 @@
   border-radius: 15px;
   border: 2px solid #0000007c;
   width: 20rem;
-  height: 25rem;
+  min-height: 30rem;
   background-color: rgba(0, 0, 0, 0.258);
   cursor: grab;
   touch-action: none;
@@ -101,12 +101,12 @@
     transform: translateY(-10px) rotate(8deg);
   }
 }
-.login .card h4{
+.login .card h4 {
   color: #ffffffdd;
   font-family: Arial, Helvetica, sans-serif;
   letter-spacing: 2px;
 }
-.login .card p{
+.login .card p {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 10px;
   margin-bottom: 20px;
@@ -137,7 +137,7 @@
   color: #ffff;
 }
 
-.login .card a{
+.login .card a {
   text-decoration: none;
   font-family: Arial, Helvetica, sans-serif;
   color: rgb(183, 183, 183);
@@ -161,3 +161,93 @@
   pointer-events: all;
 }
 
+.verificacao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 270px;
+  margin-top: 20px;
+  animation: entradaCodigo 0.5s ease;
+}
+
+.verificacao h3 {
+  font-size: 1.3rem;
+  color: white;
+  margin: 0;
+}
+
+.verificacao p {
+  font-size: 0.85rem;
+  color: #bbd3e6;
+  margin: 8px 0 20px;
+}
+
+.codigo-inputs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.codigo-inputs input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 45px;
+  background: #00000060;
+  border: 1px solid #ffffff50;
+  border-radius: 10px;
+  outline: none;
+  color: white;
+  text-align: center;
+  font-size: 1.3rem;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.codigo-inputs input:focus {
+  border-color: #8eeaff;
+  box-shadow: 0 0 15px #00ccff70;
+  transform: translateY(-3px);
+}
+
+.btn-verificar {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ace5ff;
+  color: #071c36;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-verificar:hover:not(:disabled) {
+  background: #d1f3ff;
+  box-shadow: 0 0 20px #8eeaff60;
+  transform: translateY(-3px);
+}
+
+.btn-verificar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+@keyframes entradaCodigo {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
